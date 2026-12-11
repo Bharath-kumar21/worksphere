@@ -12,7 +12,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
-export default function Teams({ onOpenNewTeam, onNavigate }) {
+export default function Teams({ onOpenNewTeam, onNavigate, refreshKey = 0 }) {
   const { user, isAdmin, isManager } = useAuth();
   const [teams, setTeams] = useState([]);
   const [allUsers, setAllUsers] = useState([]);
@@ -39,7 +39,7 @@ export default function Teams({ onOpenNewTeam, onNavigate }) {
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [refreshKey]);
 
   const viewTeamDashboard = async (teamId) => {
     setLoadingDashboard(true);
@@ -140,6 +140,15 @@ export default function Teams({ onOpenNewTeam, onNavigate }) {
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
             Create departments or functional squads to group members and projects.
           </p>
+          {isAdmin && (
+            <button
+              onClick={onOpenNewTeam}
+              className="mt-4 px-4 py-2.5 bg-zinc-900 hover:bg-black text-white text-xs font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Create Team</span>
+            </button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

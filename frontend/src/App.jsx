@@ -40,6 +40,7 @@ export default function App() {
 
   const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [teamModalOpen, setTeamModalOpen] = useState(false);
+  const [teamsRefreshKey, setTeamsRefreshKey] = useState(0);
   const [userModalOpen, setUserModalOpen] = useState(false);
 
   // Chat Drawer State
@@ -135,6 +136,7 @@ export default function App() {
           onOpenNewTask={() => handleOpenNewTask()}
           onOpenTaskDetails={handleOpenTaskDetails}
           onOpenNewProject={() => setProjectModalOpen(true)}
+          onOpenNewTeam={() => setTeamModalOpen(true)}
           onOpenNewUser={() => setUserModalOpen(true)}
         />
       );
@@ -204,6 +206,7 @@ export default function App() {
         <Teams
           onOpenNewTeam={() => setTeamModalOpen(true)}
           onNavigate={navigate}
+          refreshKey={teamsRefreshKey}
         />
       );
     }
@@ -230,6 +233,7 @@ export default function App() {
         onOpenNewTask={() => handleOpenNewTask()}
         onOpenTaskDetails={handleOpenTaskDetails}
         onOpenNewProject={() => setProjectModalOpen(true)}
+        onOpenNewTeam={() => setTeamModalOpen(true)}
         onOpenNewUser={() => setUserModalOpen(true)}
       />
     );
@@ -283,7 +287,10 @@ export default function App() {
       <TeamModal
         isOpen={teamModalOpen}
         onClose={() => setTeamModalOpen(false)}
-        onTeamSaved={() => refreshCommonData()}
+        onTeamSaved={() => {
+          refreshCommonData();
+          setTeamsRefreshKey((k) => k + 1);
+        }}
         users={usersList}
       />
 

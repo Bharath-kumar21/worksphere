@@ -19,10 +19,11 @@ import {
   AlertCircle,
   Layers,
   ArrowRight,
-  UserPlus
+  UserPlus,
+  Users2
 } from 'lucide-react';
 
-export default function Dashboard({ onNavigate, onOpenNewTask, onOpenTaskDetails, onOpenNewProject, onOpenNewUser }) {
+export default function Dashboard({ onNavigate, onOpenNewTask, onOpenTaskDetails, onOpenNewProject, onOpenNewTeam, onOpenNewUser }) {
   const { user, isManager, isAdmin } = useAuth();
   const [data, setData] = useState(null);
   const [tasks, setTasks] = useState([]);
@@ -300,7 +301,7 @@ export default function Dashboard({ onNavigate, onOpenNewTask, onOpenTaskDetails
         </div>
 
         {/* Solid Primary Action Button */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {isAdmin && onOpenNewUser && (
             <button
               onClick={() => onOpenNewUser()}
@@ -309,6 +310,17 @@ export default function Dashboard({ onNavigate, onOpenNewTask, onOpenTaskDetails
             >
               <UserPlus className="w-4 h-4" />
               <span>Add Employee</span>
+            </button>
+          )}
+
+          {isAdmin && onOpenNewTeam && (
+            <button
+              onClick={() => onOpenNewTeam()}
+              className="px-4 py-2 bg-white border border-zinc-300 hover:bg-zinc-100 text-zinc-900 text-xs font-semibold rounded-lg transition-colors flex items-center gap-2"
+              title="Create a new team"
+            >
+              <Users2 className="w-4 h-4 text-zinc-600" />
+              <span>New Team</span>
             </button>
           )}
 
