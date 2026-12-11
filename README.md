@@ -1,4 +1,4 @@
-# PROJECT 8 — WorkSphere: Project & Team Collaboration SaaS Platform
+# WorkSphere: Project & Team Collaboration SaaS Platform
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.1-black.svg)](https://flask.palletsprojects.com/)
