@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { Layers, ArrowRight, Lock, Mail, KeyRound, ArrowLeft, CheckCircle2 } from 'lucide-react';
@@ -14,6 +14,10 @@ export default function Login({ onNavigate }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  useEffect(() => {
+    api.health();
+  }, []);
 
   // Handle Standard Login
   const handleLoginSubmit = async (e) => {

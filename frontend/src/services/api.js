@@ -1,5 +1,13 @@
 // Centralized API Service for WorkSphere SaaS
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+function resolveBaseUrl() {
+  const raw = (import.meta.env.VITE_API_BASE_URL || '/api').trim().replace(/\/+$/, '');
+  if (!raw || raw === '/api') {
+    return '/api';
+  }
+  return raw.endsWith('/api') ? raw : `${raw}/api`;
+}
+
+const BASE_URL = resolveBaseUrl();
 
 function getHeaders(isMultipart = false) {
   const token = localStorage.getItem('token');
@@ -35,15 +43,23 @@ async function request(endpoint, options = {}) {
           window.location.href = '/login';
         }
       }
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        throw new Error('Server is waking up or temporarily unavailable. Please wait ~30 seconds and try again.');
+      }
       throw new Error(data.message || `Request failed with status ${res.status}`);
     }
     return data;
   } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error('Unable to reach the server. If the backend is waking up on Render, please wait ~30–60 seconds and try again.');
+    }
     throw err;
   }
 }
 
 export const api = {
+  health: () => fetch(`${BASE_URL}/health`).catch(() => null),
+
   // Auth
   auth: {
     login: (credentials) =>
@@ -253,7 +269,7 @@ export const api = {
     getProjectsReport: () => request('/reports/projects'),
     getTeamWorkloadReport: () => request('/reports/team-workload'),
     downloadCsvUrl: (projectId = '') =>
-      `/api/reports/export/csv${projectId ? '?project_id=' + projectId : ''}`,
+      `${BASE_URL}/reports/export/csv${projectId ? '?project_id=' + projectId : ''}`,
   },
 
   // Activity Log

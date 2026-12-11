@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
 import { Layers, ArrowRight, Building, User, Mail, Lock } from 'lucide-react';
 
 export default function Register({ onNavigate }) {
@@ -10,6 +11,10 @@ export default function Register({ onNavigate }) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    api.health();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
